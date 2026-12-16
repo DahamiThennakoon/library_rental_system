@@ -1,0 +1,28 @@
+body {
+  background-color: #f4f6f9;
+  color: #1f2937;
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+input, select, textarea {
+  padding: 6px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background-color: white;
+  color: #1f2937;
+}
