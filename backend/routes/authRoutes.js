@@ -22,7 +22,7 @@ router.post('/register',async(req, res)=>{
 
         res.status(201).json({message: 'User registered successfully'});
     } catch (error) {
-        re.status(500).json({message: 'Server error', error: error.message});
+        res.status(500).json({message: 'Server error', error: error.message});
     }
 });
 
@@ -34,7 +34,7 @@ router.post('/login', async(req,res)=>{
         //check the user using email
         const user=await User.findOne({email});
         if (!user){
-            return re.status(400).json({message:'Invalid email or password'});
+            return res.status(400).json({message:'Invalid email or password'});
         }
 
         const isMatch = await bcrypt.compare(password,user.password);
@@ -45,7 +45,7 @@ router.post('/login', async(req,res)=>{
         const token=jwt.sign({id: user._id}, process.env.JWT_SECRET, {expiresIn: '1d'});
 
         res.json({
-            token, user: {id: user._id, name:user._name, email: user.email}
+            token, user: {id: user._id, name:user.name, email: user.email}
         });
     } catch (error) {
         res.status(500).json({message: 'Server error', error:error.message});

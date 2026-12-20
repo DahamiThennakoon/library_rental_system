@@ -63,7 +63,7 @@ router.post('/',upload.single('coverImage'),async (req,res) => {
         let coverImageId = '';
 
         if (req.file) {
-            const bucket = new mongoose.mongo.GridFSBucket(mongoose.Connection.db, {
+            const bucket = new mongoose.mongo.GridFSBucket(mongoose.connection.db, {
                 bucketName: 'uploads'
             });
 
@@ -88,7 +88,7 @@ router.post('/',upload.single('coverImage'),async (req,res) => {
             description,
             coverImage: coverImageId,
             category,
-            formary,
+            format,
             availableCopies: Number(availableCopies) || 5
         });
 
@@ -106,7 +106,7 @@ router.get('/image/:id', async (req, res)=>{
             bucketName: 'uploads'
         });
 
-        const fileID = new mongoose.Types.ObjectId(req.params.id);
+        const fileId = new mongoose.Types.ObjectId(req.params.id);
         const downloadStream = bucket.openDownloadStream(fileId);
 
         downloadStream.on('error',() => {

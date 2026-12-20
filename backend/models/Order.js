@@ -18,7 +18,7 @@ const orderSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
-    orderData: {
+    orderDate: {
         type: Date,
         default: Date.now
     },

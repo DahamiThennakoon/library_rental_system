@@ -43,7 +43,7 @@ router.post('/checkout', protect, async (req,res)=>{
     try{
         const {items} = req.body;
         if (!items || items.length === 0){
-            return re.status(400).json({message: 'Cart is empty'});
+            return res.status(400).json({message: 'Cart is empty'});
         }
 
         // total rental fee, update available copies
